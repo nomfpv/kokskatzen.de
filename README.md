@@ -3,13 +3,49 @@
   <img src="docs/hero.webp" alt="kokskatzen.de, a foggy road with a sign: welcome to nowhere" width="100%">
 </picture>
 
+<h3 align="center"><a href="https://kokskatzen.de">kokskatzen.de</a></h3>
+
+<p align="center">One HTML file and a small WebGL engine.<br>No framework, no build step, no tracking.</p>
+
+<img src="docs/places.webp" alt="three scenes: the road, the signal, and a snow globe in december" width="100%">
+
+## why it looks like a PS1
+
+<img src="docs/dither.webp" alt="the sign up close, without and with the 4 by 4 bayer dither" width="100%">
+
+Drawn at around 240 rows, scaled up with nearest-neighbour sampling, with vertex snapping and affine textures. All textures
+are drawn by code at load time.
+
+It runs at your display's refresh rate while you scroll and at about 30 fps when idle. If frames come in slow, it lowers the
+resolution in steps down to 55%. Scenes that are off-screen or in a hidden tab don't render.
+
+## it snows from 1 to 26 december
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/snow-still.webp">
+  <img src="docs/snow.webp" alt="the same road in december, with snow and lights" width="100%">
+</picture>
+
+| in the url | |
+|---|---|
+| [`?season=xmas`](https://kokskatzen.de/?season=xmas) | snow now. `fog` for none, `auto` for the calendar |
+| [`?noise=low`](https://kokskatzen.de/?noise=low) | stops motion. `off` also drops the dither, `on` is everything |
+
+Both are remembered per device. `prefers-reduced-motion` counts as `low`.
+
+## run
+
+```sh
+python -m http.server 8000
+```
+
+It needs a server, not `file://`, because the cat mesh is loaded with `fetch`. The audio
+track isn't included. Put one at `audio/theme.mp3`; if the file is missing, the volume
+control hides itself.
+
+<details>
+<summary><b>files</b></summary>
 <br>
-
-Source of **[kokskatzen.de](https://kokskatzen.de)**.
-
-No framework, no build step, no tracking. One HTML file and a small WebGL engine.
-
-## structure
 
 ```
 index.html      page, clock, audio
@@ -24,40 +60,6 @@ stills/         shown until the scene has drawn
 img/            project thumbnails
 ```
 
-## rendering
+</details>
 
-The background is drawn at around 240 rows and scaled up with nearest-neighbour sampling.
-Vertex snapping, affine textures and a 4×4 Bayer dither give it the PS1 look. All textures
-are drawn by code at load time.
-
-The scene renders at the display's refresh rate while you scroll and at about 30 fps when
-idle. If frames come in slow, it lowers the resolution in steps down to 55%. Scenes that are
-off-screen or in a hidden tab don't render.
-
-## options
-
-```
-?season=auto|xmas|fog     auto = 1–26 December
-?noise=on|low|off         low stops motion, off also drops the dither
-```
-
-Both are remembered per device. `prefers-reduced-motion` counts as `low`.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/snow-still.webp">
-  <img src="docs/snow.webp" alt="the same road in december, with snow and lights" width="100%">
-</picture>
-
-## run
-
-```sh
-python -m http.server 8000
-```
-
-It needs a server, not `file://`, because the cat mesh is loaded with `fetch`. The audio
-track isn't included. Put one at `audio/theme.mp3`; if the file is missing, the volume
-control hides itself.
-
-## fonts
-
-Inter and Cormorant Garamond, [SIL OFL 1.1](https://openfontlicense.org)
+<sub>Inter and Cormorant Garamond, [SIL OFL 1.1](https://openfontlicense.org)</sub>
