@@ -1,8 +1,11 @@
-# nom
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/hero-still.webp">
+  <img src="docs/hero.webp" alt="kokskatzen.de, a foggy road with a sign: welcome to nowhere" width="100%">
+</picture>
 
-Source of [kokskatzen.de](https://kokskatzen.de), 
+<br>
 
-![kokskatzen.de](docs/road.png)
+Source of **[kokskatzen.de](https://kokskatzen.de)**.
 
 No framework, no build step, no tracking. One HTML file and a small WebGL engine.
 
@@ -40,7 +43,10 @@ off-screen or in a hidden tab don't render.
 
 Both are remembered per device. `prefers-reduced-motion` counts as `low`.
 
-![december](docs/december.png)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/snow-still.webp">
+  <img src="docs/snow.webp" alt="the same road in december, with snow and lights" width="100%">
+</picture>
 
 ## run
 
@@ -51,4 +57,7 @@ python -m http.server 8000
 It needs a server, not `file://`, because the cat mesh is loaded with `fetch`. The audio
 track isn't included. Put one at `audio/theme.mp3`; if the file is missing, the volume
 control hides itself.
-- Inter and Cormorant Garamond, [SIL OFL 1.1](https://openfontlicense.org)
+
+## fonts
+
+Inter and Cormorant Garamond, [SIL OFL 1.1](https://openfontlicense.org)
